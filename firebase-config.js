@@ -11,12 +11,14 @@
  */
 
 window.firebaseConfig = {
-  apiKey: "VOTRE_API_KEY",
-  authDomain: "VOTRE_AUTH_DOMAIN",
-  projectId: "VOTRE_PROJECT_ID",
-  storageBucket: "VOTRE_STORAGE_BUCKET",
-  messagingSenderId: "VOTRE_MESSAGING_SENDER_ID",
-  appId: "VOTRE_APP_ID"
+ const firebaseConfig = {
+  apiKey: "AIzaSyAKW6to7vHn6C0snY2l53t0cTw5dTbDQ90",
+  authDomain: "dacapoapp-918ad.firebaseapp.com",
+  projectId: "dacapoapp-918ad",
+  storageBucket: "dacapoapp-918ad.firebasestorage.app",
+  messagingSenderId: "856805139575",
+  appId: "1:856805139575:web:5e3ed16fa3539381391272",
+  measurementId: "G-137L68XEQ8"
 };
 
 // Initialisation Firebase
