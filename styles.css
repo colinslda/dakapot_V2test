@@ -1,0 +1,374 @@
+/*
+ * DaCapo. – feuille de style principale
+ *
+ * Cette feuille de style définit une interface claire et minimaliste
+ * inspirée de l'esthétique iOS, avec un texte noir sur fond blanc.
+ */
+
+/* Définition des variables CSS pour uniformiser les couleurs et les espacements */
+:root {
+  --bg-color: #ffffff;
+  --text-color: #000000;
+  --primary-color: #007aff; /* Bleu iOS pour actions principales */
+  --secondary-color: #f5f5f7; /* Gris très clair pour fonds secondaires */
+  --error-color: #e63946; /* Rouge pour les messages d'erreur */
+  --border-radius: 12px;
+  --padding: 16px;
+  --header-height: 56px;
+  --nav-height: 56px;
+  --font-size-base: 16px;
+}
+
+/* Reset basique */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Authentification */
+.auth-container {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: var(--padding);
+}
+
+.app-title {
+  font-size: 2rem;
+  font-weight: bold;
+  margin-bottom: 2rem;
+}
+
+.auth-forms {
+  width: 100%;
+  max-width: 400px;
+  background-color: var(--secondary-color);
+  padding: var(--padding);
+  border-radius: var(--border-radius);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+}
+
+.auth-form {
+  display: flex;
+  flex-direction: column;
+}
+
+.auth-form h2 {
+  margin-bottom: 1rem;
+  font-size: 1.5rem;
+}
+
+.auth-form input {
+  font-size: 1rem;
+  padding: 0.75rem;
+  margin-bottom: 0.75rem;
+  border: 1px solid #ddd;
+  border-radius: var(--border-radius);
+  background-color: #fff;
+  color: var(--text-color);
+}
+
+.auth-form input:focus {
+  outline: none;
+  border-color: var(--primary-color);
+}
+
+.primary-btn {
+  padding: 0.75rem;
+  background-color: var(--primary-color);
+  color: #fff;
+  border: none;
+  border-radius: var(--border-radius);
+  font-size: 1rem;
+  cursor: pointer;
+  margin-bottom: 0.5rem;
+  transition: background-color 0.2s ease;
+}
+
+.primary-btn:hover {
+  background-color: #0066d6;
+}
+
+.switch-auth {
+  font-size: 0.9rem;
+  margin-top: 0.5rem;
+  text-align: center;
+}
+
+.switch-auth a {
+  color: var(--primary-color);
+  text-decoration: none;
+}
+
+.switch-auth a:hover {
+  text-decoration: underline;
+}
+
+.error-message {
+  color: var(--error-color);
+  font-size: 0.85rem;
+  margin-top: 0.5rem;
+  min-height: 1rem;
+}
+
+/* Application principale */
+.app-container {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+}
+
+.app-header {
+  height: var(--header-height);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 var(--padding);
+  background-color: var(--bg-color);
+  border-bottom: 1px solid #ddd;
+}
+
+.header-title {
+  font-size: 1.5rem;
+  font-weight: 600;
+}
+
+.logout-btn {
+  background: none;
+  border: none;
+  color: var(--primary-color);
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+main.content {
+  flex: 1;
+  overflow-y: auto;
+  padding: var(--padding);
+  background-color: var(--bg-color);
+}
+
+/* Bottom navigation */
+.bottom-nav {
+  height: var(--nav-height);
+  display: flex;
+  border-top: 1px solid #ddd;
+  background-color: var(--bg-color);
+}
+
+.nav-item {
+  flex: 1;
+  font-size: 0.9rem;
+  border: none;
+  background: none;
+  color: var(--text-color);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.nav-item.active {
+  color: var(--primary-color);
+  font-weight: 600;
+}
+
+.nav-item:not(.active):hover {
+  background-color: var(--secondary-color);
+}
+
+/* Sections content */
+.list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.list-item {
+  padding: 0.75rem 1rem;
+  border-radius: var(--border-radius);
+  background-color: var(--secondary-color);
+  margin-bottom: 0.75rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.list-item h3 {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.list-item p {
+  margin: 0;
+  font-size: 0.85rem;
+  color: #555;
+}
+
+.list-item button {
+  background: none;
+  border: none;
+  color: var(--primary-color);
+  cursor: pointer;
+  font-size: 0.9rem;
+}
+
+.list-item button:hover {
+  text-decoration: underline;
+}
+
+/* Form in content area */
+.form-group {
+  margin-bottom: 1rem;
+  display: flex;
+  flex-direction: column;
+}
+
+.form-group label {
+  margin-bottom: 0.3rem;
+  font-size: 0.9rem;
+}
+
+.form-group input,
+.form-group textarea,
+.form-group select {
+  padding: 0.6rem;
+  border: 1px solid #ccc;
+  border-radius: var(--border-radius);
+  font-size: 1rem;
+  background-color: #fff;
+  color: var(--text-color);
+}
+
+.form-group textarea {
+  resize: vertical;
+  min-height: 80px;
+}
+
+.form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+
+.secondary-btn {
+  padding: 0.6rem 1rem;
+  background-color: var(--secondary-color);
+  border: 1px solid #ccc;
+  border-radius: var(--border-radius);
+  color: var(--text-color);
+  cursor: pointer;
+  font-size: 1rem;
+}
+
+.secondary-btn:hover {
+  background-color: #e6e6e6;
+}
+
+/* Metronome page */
+.metronome-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+  margin-top: 1rem;
+}
+
+.tempo-display {
+  font-size: 3rem;
+  font-weight: bold;
+}
+
+.metronome-controls {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+}
+
+.metronome-controls button {
+  padding: 0.75rem 1rem;
+  font-size: 1rem;
+  border: none;
+  border-radius: var(--border-radius);
+  background-color: var(--primary-color);
+  color: #fff;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.metronome-controls button:hover {
+  background-color: #0066d6;
+}
+
+.metronome-visual {
+  width: 100%;
+  height: 8px;
+  background-color: var(--secondary-color);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.metronome-bar {
+  height: 100%;
+  width: 0%;
+  background-color: var(--primary-color);
+  transition: width 0.05s linear;
+}
+
+/* Tuner */
+.tuner-controls {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 2rem;
+}
+
+.tuner-controls button {
+  padding: 0.6rem 1rem;
+  background-color: var(--primary-color);
+  color: #fff;
+  border: none;
+  border-radius: var(--border-radius);
+  cursor: pointer;
+}
+
+.tuner-controls button:hover {
+  background-color: #0066d6;
+}
+
+/* Agenda items */
+.agenda-date {
+  font-size: 0.85rem;
+  color: #777;
+  margin-top: 0.25rem;
+}
+
+/* Responsive for large screens */
+@media (min-width: 600px) {
+  .auth-forms {
+    padding: 2rem;
+  }
+  .auth-form input,
+  .auth-form button {
+    font-size: 1.1rem;
+  }
+  .header-title {
+    font-size: 1.75rem;
+  }
+}

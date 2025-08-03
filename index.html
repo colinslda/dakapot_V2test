@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DaCapo.</title>
+  <!-- PWA essentials -->
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/icon-180.png">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="DaCapo.">
+  <!-- Styles -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Authentication container -->
+  <div id="login-container" class="auth-container">
+    <h1 class="app-title">DaCapo.</h1>
+    <div class="auth-forms">
+      <!-- Sign in form -->
+      <div id="sign-in-form" class="auth-form">
+        <h2>Connexion</h2>
+        <input type="email" id="login-email" placeholder="Email" autocomplete="email">
+        <input type="password" id="login-password" placeholder="Mot de passe" autocomplete="current-password">
+        <button id="login-btn" class="primary-btn">Se connecter</button>
+        <p class="switch-auth">Pas de compte&nbsp;? <a href="#" id="show-signup">S'inscrire</a></p>
+        <p id="login-error" class="error-message"></p>
+      </div>
+      <!-- Sign up form -->
+      <div id="sign-up-form" class="auth-form" style="display:none;">
+        <h2>Inscription</h2>
+        <input type="email" id="signup-email" placeholder="Email" autocomplete="email">
+        <input type="password" id="signup-password" placeholder="Mot de passe" autocomplete="new-password">
+        <button id="signup-btn" class="primary-btn">Créer un compte</button>
+        <p class="switch-auth">Déjà inscrit&nbsp;? <a href="#" id="show-login">Se connecter</a></p>
+        <p id="signup-error" class="error-message"></p>
+      </div>
+    </div>
+  </div>
+  <!-- Main application container (hidden until authenticated) -->
+  <div id="app-container" class="app-container" style="display:none;">
+    <header class="app-header">
+      <h1 id="header-title" class="header-title">Répertoire</h1>
+      <button id="logout-btn" class="logout-btn">Déconnexion</button>
+    </header>
+    <main id="content" class="content"></main>
+    <nav id="bottom-nav" class="bottom-nav">
+      <button class="nav-item active" data-page="repertoire">Répertoire</button>
+      <button class="nav-item" data-page="metronome">Métronome</button>
+      <button class="nav-item" data-page="agenda">Agenda</button>
+      <button class="nav-item" data-page="materiel">Matériel</button>
+    </nav>
+  </div>
+  <!-- Firebase and app scripts -->
+  <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-firestore-compat.js"></script>
+  <!-- Provide your own Firebase config in firebase-config.js -->
+  <script src="firebase-config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
